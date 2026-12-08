@@ -1,0 +1,33 @@
+@nonnull(image, kernel)
+@assume(width % 8 == 0)
+@assume(height % 8 == 0)
+fun convolution_2d(const image:f32[],
+                   const kernel:f32[],
+                   width:u64,
+                   height:u64,
+                   kernel_size:u64) -> f32[] {
+    var output = [0.0f32; width * height]
+    //var output = f32[]{width * height, 0.0f32}
+    var radius:i32 = kernel_size / 2 to i32
+    //var radius:i32 = i32{kernel_size / 2}
+
+    for y in radius..height-radius {
+        for x in radius..width-radius {
+            var sum = 0.0f32
+
+            for ky in 0..kernel_size {
+                for kx in 0..kernel_size {
+                    var iy = y + ky - radius
+                    var ix = x + kx - radius
+
+                    sum += image[iy * width + ix] 
+                        * kernel[ky * kernel_size + kx]
+                }
+            }
+
+            output[y * width + x] = sum
+        }
+    }
+
+    return output
+}
