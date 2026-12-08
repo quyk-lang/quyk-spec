@@ -1,0 +1,38 @@
+fun fft(complex<f64>[] data) {
+    var N = data.size()
+    var j = 0i64
+
+    for i in 1..N {
+        var bit = N >> 1
+
+        while j & bit {
+            j ^= bit
+            bit >>= 1
+        }
+
+        j ^= bit
+
+        if i < j {
+            swap(data[i], data[j])
+        }
+    }
+
+    for len = 2; len <= N; len <<= 1 {
+        var angle = -2.0 * M_PI / len
+        var wlen = complex<f64>{cos(angle), sin(angle)} 
+
+        for i = 0u64; i < N; i += len {
+            var w = complex<f64>{1.0, 0.0}
+
+            for k in 0..len/2 { @!unroll(4)
+                var u = data[i + k]
+                var v = data[i + k + len / 2] * w
+
+                data[i + k] = u + v
+                data[i + k + len / 2] = u - v
+
+                w *= wlen 
+            }
+        }
+    }
+}
