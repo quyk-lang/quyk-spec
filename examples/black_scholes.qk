@@ -1,0 +1,48 @@
+fun erfc_approx(x:f64) {
+    const var t = 1.0f64 / (1.0 + 0.5 * abs(x))
+    const var tau = t * exp(
+        -x * x - 1.26551223 +
+        t * (1.00002368 +
+        t * (0.37409196 +
+        t * (0.09678418 +
+        t * (-0.18628806 +
+        t * (0.27886807 +
+        t * (-1.13520398 +
+        t * (1.48851587 +
+        t * (-0.82215223 +
+        t * 0.17087277))))))))
+    )
+
+    return if x >= 0.0: tau else 2.0 - tau
+}
+
+fun normal_cdf(x:f64) -> f64 {
+    return 0.5 * erfc_approx(-x / sqrt(2.0))
+}
+
+@size_eq(prices, stock)
+@size_eq(stock, strike)
+@size_eq(strike, maturity)
+fun black_scholes(const stock:f64[],
+                  const strike:f64[],
+                  const maturity:f64[],
+                  risk_free_rate:f64,
+                  volatility:f64
+                  prices:f64[]) -> void {
+    for i in 0..stock.size() {
+        var S = stock[i]
+        var K = strike[i]
+        var T = maturity[i]
+
+        var d1 = (log(S / K) +
+            (risk_free_rate +
+            0.5 * volatility * volatility) * T) / (volatility * sqrt(T));
+
+        var d2 = d1 - volatility * sqrt(T)
+
+        prices[i] =
+            S * normal_cdf(d1) -
+            K * exp(-risk_free_rate * T) *
+            normal_cdf(d2)
+    }
+}

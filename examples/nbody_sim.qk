@@ -8,9 +8,10 @@ type vec3 = vec<3,f64>
 fun calculate_forces(const positions:vec3[],
                      const masses:f64[],
                      G:f64,
-                     softening:f64) -> vec3[] {
+                     softening:f64,
+                     forces:vec3[]) -> vec3[] {
     var N:u64 = positions.size()
-    var forces = [vec3{0,0,0}; N]
+    forces = [{0,0,0}; N]
 
     for i in 0..N {
         var force = vec3{0,0,0}
@@ -36,6 +37,4 @@ fun calculate_forces(const positions:vec3[],
 
         forces[i] = force
     }
-
-    return forces
 }

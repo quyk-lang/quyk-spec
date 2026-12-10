@@ -5,8 +5,9 @@ fun convolution_2d(const image:f32[],
                    const kernel:f32[],
                    width:u64,
                    height:u64,
-                   kernel_size:u64) -> f32[] {
-    var output = [0.0f32; width * height]
+                   kernel_size:u64,
+                   output:f32[]) -> void {
+    output = [0.0f32; width * height]
     //var output = f32[]{width * height, 0.0f32}
     var radius:i32 = kernel_size / 2 to i32
     //var radius:i32 = i32{kernel_size / 2}
@@ -28,6 +29,4 @@ fun convolution_2d(const image:f32[],
             output[y * width + x] = sum
         }
     }
-
-    return output
 }

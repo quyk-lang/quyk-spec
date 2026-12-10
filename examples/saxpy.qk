@@ -2,15 +2,13 @@
 @contiguous(y)
 @noalias(x, y)
 @range(alpha, -1.0, 1.0)
-fun saxpy(const f32[] x, const f32[] y, f32 alpha) {
+@size_eq(x, y, result)
+fun saxpy(const x:f32[], const y:f32[], alpha:f32, result:f32[]) {
     var N = x.size()
     @assume(N % 16 == 0)
-    var result:f32[N] = []
 
     // @!vectorize(8)
     for i in 0..N { @!vectorize, @!use_fma
         result[i] = alpha * x[i] + y[i]
     }
-
-    return result
 }

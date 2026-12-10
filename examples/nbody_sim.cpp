@@ -5,14 +5,16 @@ struct Vec3 {
     double x, y, z;
 };
 
-std::vector<Vec3> calculate_forces(
+void calculate_forces(
     const std::vector<Vec3>& positions,
     const std::vector<double>& masses,
     double G,
-    double softening
+    double softening,
+    std::vector<Vec3> &forces
 ) {
     size_t N = positions.size();
-    std::vector<Vec3> forces(N, {0, 0, 0});
+    for (size_t i = 0; i < forces.size(); ++i)
+        forces[i] = {0, 0, 0};
 
     for (size_t i = 0; i < N; ++i) {
         Vec3 force{0, 0, 0};
