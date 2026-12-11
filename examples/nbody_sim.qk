@@ -1,6 +1,8 @@
 type vec3 = vec<3,f64>
 // type vec3 = SIMD<4,f64>
 
+const ZERO_VEC:vec3 = {0,0,0}
+
 @nonnul(positions, masses)
 @assume(G > 0.0)
 @aligned(positions, 16)
@@ -11,11 +13,10 @@ fun calculate_forces(const positions:vec3[],
                      softening:f64,
                      forces:vec3[]) -> vec3[] {
     var N:u64 = positions.size()
-    forces = [{0,0,0}; N]
+    forces = [ZERO_VEC; N]
 
     for i in 0..N {
-        var force = vec3{0,0,0}
-        //var force = vec3(0,0,0)
+        var force = ZERO_VEC
 
         for j in 0..N {
             if i == j: continue
