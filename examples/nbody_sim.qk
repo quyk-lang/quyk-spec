@@ -1,17 +1,14 @@
-type vec3 = vec<3,f64>
-// type vec3 = SIMD<4,f64>
-
-const ZERO_VEC:vec3 = {0,0,0}
+const ZERO_VEC:f64[] = [0,0,0]
 
 @nonnul(positions, masses)
 @assume(G > 0.0)
 @aligned(positions, 16)
 @aligned(masses, 16)
-fun calculate_forces(const positions:vec3[],
+fun calculate_forces(const positions:f64[,3],
                      const masses:f64[],
                      G:f64,
                      softening:f64,
-                     forces:vec3[]) -> vec3[] {
+                     forces:f64[,3]) -> f64[,3] {
     var N:u64 = positions.size()
     forces = [ZERO_VEC; N]
 
@@ -21,9 +18,9 @@ fun calculate_forces(const positions:vec3[],
         for j in 0..N {
             if i == j: continue
 
-            var dx = positions[j][0] - positions[i][0];
-            var dy = positions[j][1] - positions[i][1];
-            var dz = positions[j][2] - positions[i][2];
+            var dx = positions[j, 0] - positions[i, 0];
+            var dy = positions[j, 1] - positions[i, 1];
+            var dz = positions[j, 2] - positions[i, 2];
 
             var dist2 = dx*dx + dy*dy + dz*dz + softening;
 

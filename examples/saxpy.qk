@@ -8,7 +8,10 @@ fun saxpy(const x:f32[], const y:f32[], alpha:f32, result:f32[]) {
     @assume(N % 16 == 0)
 
     // @!vectorize(8)
-    for i in 0..N { @!vectorize, @!use_fma
+    for i in 0..N { @!use_fma
+        target("avx" || "neon") {
+            @!vectorize
+        }
         result[i] = alpha * x[i] + y[i]
     }
 }
