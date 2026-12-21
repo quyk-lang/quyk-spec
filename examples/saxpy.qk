@@ -9,7 +9,7 @@ fun saxpy(const x:f32[], const y:f32[], alpha:f32, result:f32[]) {
 
     // @!vectorize(8)
     for i in 0..N { @!use_fma
-        target("avx" || "neon") {
+        target x86.avx || arm64.neon {
             @!vectorize
         }
         result[i] = alpha * x[i] + y[i]

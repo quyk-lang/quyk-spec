@@ -8,7 +8,7 @@ fun calculate_forces(const positions:f64[,3],
                      const masses:f64[],
                      G:f64,
                      softening:f64,
-                     forces:f64[,3]) -> f64[,3] {
+                     forces:f64[,3]) -> void {
     var N:u64 = positions.size()
     forces = [ZERO_VEC; N]
 

@@ -46,7 +46,7 @@ var d:i8 = zeroinit
 ### Constant variables
 
 Constant variables are defined just like normal variables but use the keyword
-`const`. These values have to be intialized and cannot be changed.
+`const`. These values have to be initialized and cannot be changed.
 
 ```cpp
 const SOME_CONST = 61
@@ -63,6 +63,24 @@ const G = 9.81f32
 fun calc(m1:f32, m2:f32, r:f32) -> f32 {
     return G * ((m1 * m2) / r**2)
 }
+```
+
+### Arrays/matrices
+
+Arrays and multidimensional arrays - matrices - are declared using `[]`, if a
+constant is used then its a static size dimension, otherwise it's dynamic.
+
+Matrices/arrays can be initialized using `zeroinit` or using matrix constant or 
+a matrix initializer.
+
+```swift
+var arr:f64[2,] // An 2 dimensional array/matrix where the first dimension is of size 2
+var arr2 = [1f32, 2.2, 3.4]
+var arr3 = [42i32; 64] // Creates array of size 64 with number 42 in each element - it's static
+var arr4:i8[] = [0; 8] // Created array with 8 zeroes, but the array is dynamic because of the type declaration
+var arr5:i8[8] = [0; 8] // Here it's static size
+var arr6:f32[,,] = [[[0; x]; y]; z]
+var arr7:bool[4] = zeroinit // [false, false, false, false]
 ```
 
 ## Functions
@@ -127,5 +145,22 @@ foo<u8>(4, 6)
 - Numeric
 - Integer
 - Floating
-- SignedIntn
+- SignedInt
 - UnsignedInt
+
+## Macros
+
+TODO
+
+### Target conditional compilation
+
+```
+target x86.avx512 || x86.avx2 {
+    // code
+} else target arch.arm {
+    // code
+} else {
+    // code
+}
+```
+

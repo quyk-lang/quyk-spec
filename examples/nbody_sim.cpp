@@ -41,6 +41,4 @@ void calculate_forces(
 
         forces[i] = force;
     }
-
-    return forces;
 }

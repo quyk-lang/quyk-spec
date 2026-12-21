@@ -1,0 +1,42 @@
+type Vec3 = f64[] {
+    x = 0, y, z
+}
+
+const ZERO_VEC:Vec3 = [0,0,0]
+
+@nonnul(positions, masses)
+@assume(G > 0.0)
+@aligned(positions, 16)
+@aligned(masses, 16)
+fun calculate_forces(const positions:Vec3[],
+                     const masses:f64[],
+                     G:f64,
+                     softening:f64,
+                     forces:Vec3[]) {
+    var N:u64 = positions.size()
+    forces = [ZERO_VEC; N]
+
+    for i in 0..N {
+        var force = ZERO_VEC
+
+        for j in 0..N {
+            if i == j: continue
+
+            var dx = positions[j].x - positions[i].x;
+            var dy = positions[j].y - positions[i].y;
+            var dz = positions[j].z - positions[i].z;
+
+            var dist2 = dx*dx + dy*dy + dz*dz + softening;
+
+            var inv_dist = 1.0f64 / sqrt(dist2);
+            var factor = G * masses[i] * masses[j]
+                       * inv_dist * inv_dist * inv_dist;
+
+            force.x += factor * dx;
+            force.y += factor * dy;
+            force.z += factor * dz;
+        }
+
+        forces[i] = force
+    }
+}
